@@ -425,23 +425,18 @@ body {
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
-<!-- Event snippet for Outbound click conversion page
-In your html page, add the snippet and call gtag_report_conversion when someone clicks on the chosen link or button. -->
+<!-- Google Ads Tracking -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18609626788"></script>
+
 <script>
-function gtag_report_conversion(url) {
-  var callback = function () {
-    if (typeof(url) != 'undefined') {
-      window.location = url;
-    }
-  };
-  gtag('event', 'conversion', {
-      'send_to': 'AW-18609626788/zUUJCMbB8MMdEKS94alF',
-      'value': 1.0,
-      'currency': 'INR',
-      'event_callback': callback
-  });
-  return false;
+window.dataLayer = window.dataLayer || [];
+
+function gtag() {
+    dataLayer.push(arguments);
 }
+
+gtag('js', new Date());
+gtag('config', 'AW-18609626788');
 </script>
 
 </head>
@@ -499,7 +494,13 @@ function gtag_report_conversion(url) {
         href="https://wa.me/919229967794?text=I%20WANT%20ID%20HERE.."
         class="whatsapp-btn"
         target="_blank"
-        onclick="return gtag_report_conversion(this.href)"
+        onclick="if (typeof gtag === 'function') {
+        gtag('event', 'conversion', {
+            'send_to': 'AW-18609626788/zUUJCMbB8MMdEKS94alF',
+            'value': 1.0,
+            'currency': 'INR'
+        });
+    }"
         rel="noopener noreferrer">
 
             <svg viewBox="0 0 24 24">
